@@ -1,0 +1,28 @@
+.nav_bar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 10px 20px;
+  font-family: "Noto Sans TC", sans-serif;
+}
+
+.nav_menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.nav_menu li {
+  flex: 1;
+}
+
+.nav_menu li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.nav_menu li a:hover {
+  color: #007bff;
+}

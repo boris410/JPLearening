@@ -1,0 +1,137 @@
+h2 {
+    text-align:center;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    background-color: #f9f9f9;
+}
+.opstions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    max-width:  70%;
+}
+.opstions div{
+    width: 35%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    background-color: #9cdba2;
+    border-bottom: 5px solid #094e0f;
+    border-radius: 20px;
+    margin: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+.end{
+  display:flex;
+  align-items: left;
+  justify-content: center;
+  flex-direction: column;
+  flex-wrap: wrap;
+  width:90%;
+  height:90%;
+  gap:5px;
+}
+
+.ques{
+  display:flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap:10px;
+  flex: 0 0 calc(20% - 10px);
+  font-size:2rem;
+}
+
+.ques div{
+  display:flex;
+  flex-direction:row;
+  width:70px;
+  height:80px;
+  align-items: center;
+  justify-content: center;
+  background-color:white;
+  border:1px solid black;
+  gap:5px;
+}
+
+.ques .ques_title{
+  font-weight:bold;
+  background-color: #a08ad1;
+}
+
+.ques .correct{
+    background-color: #9cdba2;
+    border-bottom: 5px solid #094e0f;
+}
+.ques .wrong{ 
+    background-color: #f9c2c2;
+    border-bottom: 5px solid #d00;
+}
+
+.btn:hover {
+    color:whitesmoke
+}
+.btn:active {
+    border-bottom: 1px solid #094e0f;
+}
+
+.restart_btn h2 {
+        text-align: center;
+    }
+
+     .restart_btn button {
+        width:100%;
+    }
+@media (min-width: 769px) and (max-width: 1024px) {
+    .end{
+    
+    }
+    .ques{
+        flex:none;
+    }
+    .ques div{
+        width:60px;
+        height:60px;
+    }
+
+    
+}
+@media (max-width: 768px) {
+    .end {
+        display:grid;
+        grid-template-columns: repeat(1, minmax(200px, 1fr));
+    }
+    .ques{
+        display:grid;
+        grid-template-columns: repeat(5, minmax(40px, 1fr));
+        grid-template-rows: repeat(1, minmax(40px, 1fr));
+        font-size:1rem;
+        column-gap: 1px;
+    }
+    .ques div{
+        text-align:center;
+        line-height:50px;
+        background-color:white;
+        border:1px solid black;
+        width:auto;
+        height:auto;
+    }
+    .restart_btn h2 {
+        text-align: center;
+    }
+
+     .restart_btn button {
+        width:100%;
+    }
+}
