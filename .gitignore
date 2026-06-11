@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 .history/*
+
+# Claude Code local tooling / skills
+.claude/

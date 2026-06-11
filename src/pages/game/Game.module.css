@@ -1,137 +1,203 @@
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
 h2 {
-    text-align:center;
+  text-align: center;
+  color: var(--cyber-pink);
+  text-shadow: 0 0 8px var(--cyber-pink), 0 0 16px rgba(255, 0, 255, 0.5);
 }
 
 .container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 90vh;
-    background-color: #f9f9f9;
-}
-.opstions{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    max-width:  70%;
-}
-.opstions div{
-    width: 35%;
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 5rem;
-    background-color: #9cdba2;
-    border-bottom: 5px solid #094e0f;
-    border-radius: 20px;
-    margin: 30px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background: transparent;
 }
 
+.opstions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  max-width: 70%;
+}
 
-.end{
-  display:flex;
+/* 選項卡片 */
+.opstions div {
+  width: 35%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-family: "Noto Sans JP", sans-serif;
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
+  background: var(--cyber-panel);
+  border: 1px solid rgba(0, 255, 255, 0.4);
+  border-radius: 6px;
+  margin: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.opstions div:hover {
+  color: var(--cyber-pink);
+  border-color: var(--cyber-pink);
+  text-shadow: 0 0 14px var(--cyber-pink);
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+  animation: glitch 0.3s infinite;
+}
+
+/* 開始 / 重新開始按鈕 */
+.opstions button {
+  font-family: "Orbitron", "Noto Sans JP", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  padding: 18px 44px;
+  color: var(--cyber-cyan);
+  background: #000;
+  border: 1px solid var(--cyber-cyan);
+  text-shadow: 0 0 6px var(--cyber-cyan);
+  box-shadow: 0 0 14px rgba(0, 255, 255, 0.35);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.opstions button:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 24px rgba(0, 255, 255, 0.6);
+}
+
+.end {
+  display: flex;
   align-items: left;
   justify-content: center;
   flex-direction: column;
   flex-wrap: wrap;
-  width:90%;
-  height:90%;
-  gap:5px;
+  width: 90%;
+  height: 90%;
+  gap: 5px;
 }
 
-.ques{
-  display:flex;
+.ques {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap:10px;
+  gap: 10px;
   flex: 0 0 calc(20% - 10px);
-  font-size:2rem;
+  font-size: 2rem;
 }
 
-.ques div{
-  display:flex;
-  flex-direction:row;
-  width:70px;
-  height:80px;
+.ques div {
+  display: flex;
+  flex-direction: row;
+  width: 70px;
+  height: 80px;
   align-items: center;
   justify-content: center;
-  background-color:white;
-  border:1px solid black;
-  gap:5px;
+  font-family: "Noto Sans JP", sans-serif;
+  background: var(--cyber-panel);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  color: #e5e7eb;
+  gap: 5px;
 }
 
-.ques .ques_title{
-  font-weight:bold;
-  background-color: #a08ad1;
+.ques .ques_title {
+  font-family: "Orbitron", sans-serif;
+  font-weight: bold;
+  color: var(--cyber-pink);
+  background: rgba(255, 0, 255, 0.12);
+  border-color: var(--cyber-pink);
+  text-shadow: 0 0 6px var(--cyber-pink);
 }
 
-.ques .correct{
-    background-color: #9cdba2;
-    border-bottom: 5px solid #094e0f;
+.ques .correct {
+  background: rgba(57, 255, 20, 0.12);
+  border: 1px solid var(--cyber-green);
+  color: var(--cyber-green);
+  text-shadow: 0 0 6px var(--cyber-green);
 }
-.ques .wrong{ 
-    background-color: #f9c2c2;
-    border-bottom: 5px solid #d00;
+
+.ques .wrong {
+  background: rgba(255, 0, 110, 0.12);
+  border: 1px solid #ff006e;
+  color: #ff006e;
+  text-shadow: 0 0 6px #ff006e;
 }
 
 .btn:hover {
-    color:whitesmoke
+  color: whitesmoke;
 }
+
 .btn:active {
-    border-bottom: 1px solid #094e0f;
+  animation: glitch 0.3s;
 }
 
 .restart_btn h2 {
-        text-align: center;
-    }
-
-     .restart_btn button {
-        width:100%;
-    }
-@media (min-width: 769px) and (max-width: 1024px) {
-    .end{
-    
-    }
-    .ques{
-        flex:none;
-    }
-    .ques div{
-        width:60px;
-        height:60px;
-    }
-
-    
+  text-align: center;
 }
-@media (max-width: 768px) {
-    .end {
-        display:grid;
-        grid-template-columns: repeat(1, minmax(200px, 1fr));
-    }
-    .ques{
-        display:grid;
-        grid-template-columns: repeat(5, minmax(40px, 1fr));
-        grid-template-rows: repeat(1, minmax(40px, 1fr));
-        font-size:1rem;
-        column-gap: 1px;
-    }
-    .ques div{
-        text-align:center;
-        line-height:50px;
-        background-color:white;
-        border:1px solid black;
-        width:auto;
-        height:auto;
-    }
-    .restart_btn h2 {
-        text-align: center;
-    }
 
-     .restart_btn button {
-        width:100%;
-    }
+.restart_btn button {
+  width: 100%;
+  font-family: "Orbitron", "Noto Sans JP", sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  padding: 14px;
+  margin-top: 12px;
+  color: var(--cyber-cyan);
+  background: #000;
+  border: 1px solid var(--cyber-cyan);
+  text-shadow: 0 0 6px var(--cyber-cyan);
+  box-shadow: 0 0 14px rgba(0, 255, 255, 0.35);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.restart_btn button:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 24px rgba(0, 255, 255, 0.6);
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ques {
+    flex: none;
+  }
+  .ques div {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .end {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(200px, 1fr));
+  }
+  .ques {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(40px, 1fr));
+    grid-template-rows: repeat(1, minmax(40px, 1fr));
+    font-size: 1rem;
+    column-gap: 1px;
+  }
+  .ques div {
+    text-align: center;
+    line-height: 50px;
+    width: auto;
+    height: auto;
+  }
+  .restart_btn h2 {
+    text-align: center;
+  }
+  .restart_btn button {
+    width: 100%;
+  }
 }

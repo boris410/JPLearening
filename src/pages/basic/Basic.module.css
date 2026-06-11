@@ -1,42 +1,73 @@
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
 
 .container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 28px;
+  padding: 36px 0 48px;
 }
 
-table{
-    width: 80%;
-    border-collapse: collapse;
-    margin-top: 1%;
-    border: 2px solid black;
+.container table {
+  width: 80%;
+  max-width: 780px;
+  border-collapse: separate;
+  border-spacing: 8px;
 }
 
-th, td {
-    border: 1px solid rgb(102, 102, 102);
-    padding: 8px;
-    text-align: center;
-    font-size: 1.5rem;
+.container td {
+  position: relative;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  background: var(--cyber-panel);
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 1.4rem;
+  color: #e5e7eb;
+  font-family: "Noto Sans JP", "Share Tech Mono", sans-serif;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-td:hover {
-    background-color: #f0f0f0;
-    cursor: pointer;
+.container td:hover {
+  border-color: var(--cyber-cyan);
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 8px var(--cyber-cyan);
+  background: rgba(0, 255, 255, 0.06);
 }
+
+.container td:active {
+  animation: glitch 0.3s;
+}
+
 .btn_switch {
-    margin-top: 10px;
+  margin-top: 4px;
 }
 
-button{ 
-    padding: 10px 20px;
-    font-size: 1.2rem;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+.btn_switch button {
+  font-family: "Orbitron", "Noto Sans JP", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  padding: 13px 30px;
+  color: var(--cyber-cyan);
+  background: #000;
+  border: 1px solid var(--cyber-cyan);
+  text-shadow: 0 0 5px var(--cyber-cyan);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn_switch button:hover {
+  color: #fff;
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.6);
 }

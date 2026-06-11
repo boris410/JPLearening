@@ -1,8 +1,19 @@
 .nav_bar {
-  background-color: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  padding: 10px 20px;
-  font-family: "Noto Sans TC", sans-serif;
+  position: relative;
+  background: #05050a;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+  padding: 14px 24px;
+}
+
+/* 頂端霓虹漸層光條 */
+.nav_bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyber-cyan), var(--cyber-pink), transparent);
 }
 
 .nav_menu {
@@ -10,6 +21,7 @@
   margin: 0;
   padding: 0;
   display: flex;
+  gap: 10px;
 }
 
 .nav_menu li {
@@ -17,12 +29,22 @@
 }
 
 .nav_menu li a {
-  text-decoration: none;
-  color: #333;
-  font-weight: bold;
-  transition: color 0.2s;
+  display: block;
+  text-align: center;
+  padding: 12px 8px;
+  font-family: "Orbitron", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cyber-cyan);
+  text-shadow: 0 0 5px var(--cyber-cyan), 0 0 10px rgba(0, 255, 255, 0.5);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  background: rgba(17, 24, 39, 0.5);
+  transition: all 0.2s ease;
 }
 
 .nav_menu li a:hover {
-  color: #007bff;
+  color: var(--cyber-pink);
+  border-color: var(--cyber-pink);
+  text-shadow: 0 0 5px var(--cyber-pink), 0 0 10px var(--cyber-pink);
+  background: rgba(255, 0, 255, 0.06);
 }
